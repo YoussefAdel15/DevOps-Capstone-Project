@@ -1,8 +1,8 @@
 # =============================================================================
 # Infrastructure pipeline
-#   Pull request  → fmt check, validate, plan (plan shown in the job summary)
-#   Push to main  → apply (requires approval on the "infrastructure" environment)
-#   Manual run    → plan / apply / destroy
+#   Pull request  â†’ fmt check, validate, plan (plan shown in the job summary)
+#   Push to main  â†’ apply (requires approval on the "infrastructure" environment)
+#   Manual run    â†’ plan / apply / destroy
 # =============================================================================
 name: Terraform (Infrastructure)
 
@@ -46,6 +46,20 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "~1.13"
+
+      - name: DEBUG print OIDC claims (temporary)
+        run: |
+          python3 - <<'PYEOF'
+          import os, json, base64, urllib.request
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=sts.amazonaws.com"
+          req = urllib.request.Request(url, headers={"Authorization": "bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          tok = json.load(urllib.request.urlopen(req))["value"]
+          p = tok.split(".")[1]
+          p += "=" * (-len(p) % 4)
+          c = json.loads(base64.urlsafe_b64decode(p))
+          for k in ("sub", "repository", "repository_owner", "ref", "event_name", "environment", "aud"):
+              print(k, "=", c.get(k))
+          PYEOF
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
