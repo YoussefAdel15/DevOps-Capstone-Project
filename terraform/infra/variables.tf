@@ -6,7 +6,7 @@ variable "aws_region" {
 variable "project" {
   description = "Must match the 'project' value used in bootstrap"
   type        = string
-  default     = "capstone"
+  default     = "capstone-youssefadel15"
 }
 
 variable "environment" {
@@ -22,7 +22,7 @@ variable "vpc_cidr" {
 variable "kubernetes_version" {
   description = "EKS Kubernetes version. Check the currently supported versions in the AWS EKS docs before applying."
   type        = string
-  default     = "1.34"
+  default     = "1.35"
 }
 
 variable "node_instance_types" {
@@ -40,3 +40,4 @@ variable "admin_principal_arns" {
   type        = list(string)
   default     = []
 }
+
