@@ -6,7 +6,7 @@ variable "aws_region" {
 variable "project" {
   description = "Must match the 'project' value used in bootstrap"
   type        = string
-  default     = "capstone"
+  default     = "capstone-youssefadel15"
 }
 
 variable "environment" {
@@ -40,3 +40,4 @@ variable "admin_principal_arns" {
   type        = list(string)
   default     = []
 }
+
