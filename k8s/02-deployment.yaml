@@ -7,6 +7,7 @@ metadata:
     app: task-api
 spec:
   replicas: 2
+  minReadySeconds: 45
   revisionHistoryLimit: 5
   selector:
     matchLabels:
@@ -54,7 +55,7 @@ spec:
               memory: 256Mi
           livenessProbe:
             httpGet:
-              path: /healthz
+              path: /broken-healthz
               port: http
             initialDelaySeconds: 5
             periodSeconds: 10
